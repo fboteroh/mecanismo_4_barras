@@ -4,44 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulador de Cinemática y Cinética — Mecanismo de Cuatro Barras</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            cad: {
-              bg: '#f8fafc',
-              panel: '#ffffff',
-              border: '#cbd5e1',
-              accent: '#0f172a',
-              blue: '#2563eb',
-              emerald: '#059669',
-              amber: '#d97706',
-              rose: '#e11d48',
-              violet: '#7c3aed'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <style id="tw-css">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,Cascadia Mono,Consolas,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-2\.5{bottom:.625rem}.left-2\.5{left:.625rem}.right-2\.5{right:.625rem}.top-0{top:0}.top-2\.5{top:.625rem}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-0\.5{height:.125rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-3\.5{height:.875rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[420px\]{min-height:420px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-\[1920px\]{max-width:1920px}.max-w-\[235px\]{max-width:235px}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.border-collapse{border-collapse:collapse}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-md{border-top-left-radius:.375rem;border-top-right-radius:.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.border-blue-400{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.border-cyan-300{--tw-border-opacity:1;border-color:rgb(103 232 249/var(--tw-border-opacity,1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-violet-100{--tw-border-opacity:1;border-color:rgb(237 233 254/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/30{background-color:rgba(255,251,235,.3)}.bg-amber-50\/60{background-color:rgba(255,251,235,.6)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/30{background-color:rgba(239,246,255,.3)}.bg-blue-50\/60{background-color:rgba(239,246,255,.6)}.bg-blue-50\/70{background-color:rgba(239,246,255,.7)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-emerald-200{--tw-bg-opacity:1;background-color:rgb(167 243 208/var(--tw-bg-opacity,1))}.bg-emerald-300{--tw-bg-opacity:1;background-color:rgb(110 231 183/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/30{background-color:rgba(236,253,245,.3)}.bg-emerald-50\/60{background-color:rgba(236,253,245,.6)}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-50\/70{background-color:rgba(245,243,255,.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.pb-0\.5{padding-bottom:.125rem}.pr-0\.5{padding-right:.125rem}.pr-1{padding-right:.25rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-blue-950{--tw-text-opacity:1;color:rgb(23 37 84/var(--tw-text-opacity,1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-violet-900{--tw-text-opacity:1;color:rgb(76 29 149/var(--tw-text-opacity,1))}.text-violet-950{--tw-text-opacity:1;color:rgb(46 16 101/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.accent-amber-600{accent-color:#d97706}.accent-blue-600{accent-color:#2563eb}.accent-cyan-600{accent-color:#0891b2}.accent-rose-600{accent-color:#e11d48}.accent-slate-600{accent-color:#475569}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px)}.backdrop-blur-\[2px\],.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-200\/70:hover{background-color:rgba(226,232,240,.7)}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:text-amber-900:hover{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-1:focus,.focus\:ring-2:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11/var(--tw-ring-opacity,1))}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246/var(--tw-ring-opacity,1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129/var(--tw-ring-opacity,1))}.active\:cursor-grabbing:active{cursor:grabbing}@media (min-width:640px){.sm\:inline{display:inline}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width:1024px){.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:max-h-\[calc\(100vh-4\.5rem\)\]{max-height:calc(100vh - 4.5rem)}.lg\:min-h-\[calc\(100vh-4\.5rem\)\]{min-height:calc(100vh - 4.5rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}</style>
   <style>
     /* Estilos técnicos y barras de desplazamiento limpias */
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
     }
     .font-num {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
       font-variant-numeric: tabular-nums;
     }
     ::-webkit-scrollbar {
@@ -68,6 +43,8 @@
     details > summary::-webkit-details-marker {
       display: none;
     }
+    #mechCanvas { touch-action: none; }
+    #mechCanvas:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
     .canvas-container {
       background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
       background-size: 20px 20px;
@@ -128,6 +105,7 @@
           <span id="circuitBadge" class="px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900 font-num text-[10px]">Circuito Abierto</span>
         </div>
         <p id="grashofDesc" class="text-emerald-800 mt-1 font-num text-[11px]">s + l = 0.550 m ≤ p + q = 0.650 m</p>
+        <div id="grashofExtra" class="hidden mt-1 space-y-0.5 text-[11px] text-slate-700 font-num"></div>
       </div>
 
       <!-- ACORDEÓN 1: GEOMETRÍA Y BANCADA -->
@@ -214,6 +192,8 @@
               <span>270°</span>
               <span>360°</span>
             </div>
+            <div id="rangeBar" class="h-1.5 rounded mt-1 bg-emerald-300" aria-hidden="true"></div>
+            <div id="rangeText" class="text-[10px] text-slate-600 font-num mt-0.5"></div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -226,6 +206,11 @@
               <input type="number" step="1" id="in_alpha2" class="w-full font-num border border-slate-300 rounded px-2 py-1 text-xs">
             </div>
           </div>
+          <label class="flex items-start gap-1.5 cursor-pointer text-[11px] font-medium text-slate-700">
+            <input type="checkbox" id="chk_integrateAlpha" class="mt-0.5 rounded text-blue-600">
+            <span>Integrar ω₂ con α₂ durante la simulación <span class="font-normal text-slate-500">(si no, la simulación usa α₂ = 0, ω₂ constante)</span></span>
+          </label>
+          <div id="animNote" role="status" class="hidden text-[10px] text-blue-900 bg-blue-50 border border-blue-200 rounded p-1.5 space-y-0.5"></div>
         </div>
       </details>
 
@@ -282,6 +267,8 @@
               </tbody>
             </table>
           </div>
+
+          <p id="inertiaNote" role="status" class="hidden text-[10px] text-amber-900 bg-amber-50 border border-amber-300 rounded p-1.5">⚠ CG desplazado del centro: la inercia automática (barra uniforme, I_G = ¹⁄₁₂·m·L²) ya no aplica y se desactivó. Ingresa I_G manualmente.</p>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded p-2 space-y-2">
             <div class="font-semibold text-amber-900 flex items-center justify-between">
@@ -344,6 +331,10 @@
               <input type="checkbox" id="layerForce" checked class="accent-rose-600">
               <span class="font-semibold text-rose-800">Fuerzas (F)</span>
             </label>
+            <label class="flex items-center gap-1 cursor-pointer select-none bg-white px-2 py-0.5 rounded border border-slate-400">
+              <input type="checkbox" id="layerWeight" class="accent-slate-600">
+              <span class="font-semibold text-slate-700">Pesos (W)</span>
+            </label>
             <label class="flex items-center gap-1 cursor-pointer select-none bg-white px-2 py-0.5 rounded border border-slate-300">
               <input type="checkbox" id="layerTrace" checked class="accent-blue-600">
               <span class="font-medium text-slate-700">Trayectoria</span>
@@ -353,7 +344,7 @@
 
         <!-- Contenedor del Canvas Responsivo -->
         <div id="canvasWrapper" class="relative flex-1 w-full h-full canvas-container overflow-hidden cursor-grab active:cursor-grabbing">
-          <canvas id="mechCanvas" class="block w-full h-full"></canvas>
+          <canvas id="mechCanvas" class="block w-full h-full" tabindex="0" role="img" aria-label="Lienzo del mecanismo de cuatro barras. Espacio: simular. Flechas izquierda y derecha: avanzar o retroceder θ₂. C: centrar vista."></canvas>
 
           <!-- Overlay superior izquierdo: Lectura rápida en vivo -->
           <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm border border-slate-300 rounded-md px-2.5 py-1.5 text-[11px] font-num shadow-sm pointer-events-none space-y-0.5">
@@ -365,7 +356,7 @@
 
           <!-- Overlay superior derecho: Leyenda Flotante de Vectores y Escalas -->
           <div id="vectorLegend" class="absolute top-2.5 right-2.5 bg-white/95 backdrop-blur-sm border border-slate-300 rounded-md px-2.5 py-1.5 text-[10.5px] shadow-sm pointer-events-none space-y-1 max-w-[235px]">
-            <div class="text-slate-500 font-sans font-semibold text-[10px] uppercase border-b border-slate-200 pb-0.5">Leyenda Vectorial (Escala Auto)</div>
+            <div class="text-slate-500 font-sans font-semibold text-[10px] uppercase border-b border-slate-200 pb-0.5">Leyenda Vectorial (longitud ∝ magnitud)</div>
             <div id="leg_vel" class="flex items-center justify-between gap-2 text-cyan-800 font-medium">
               <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5 bg-cyan-600"></span>Velocidad (v)</span>
               <span id="leg_vel_scale" class="font-num text-[10px] text-slate-600">—</span>
@@ -378,6 +369,10 @@
               <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5 bg-rose-600"></span>Fuerzas (F_ij)</span>
               <span id="leg_force_scale" class="font-num text-[10px] text-slate-600">—</span>
             </div>
+            <div id="leg_weight" class="hidden flex items-center justify-between gap-2 text-slate-700 font-medium">
+              <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-0.5 bg-slate-600"></span>Peso (W)</span>
+              <span id="leg_weight_scale" class="font-num text-[10px] text-slate-600">—</span>
+            </div>
           </div>
 
           <!-- Overlay inferior: Escala de vectores y controles de zoom -->
@@ -386,7 +381,7 @@
               <span class="font-medium">Multiplicador Vectores:</span>
               <input type="range" id="vecScaleSlider" min="0.5" max="2.5" step="0.1" value="1.0" class="w-24 accent-blue-600 cursor-pointer">
               <span id="vecScaleVal" class="font-num font-semibold text-blue-700 w-8">1.0x</span>
-              <span class="text-slate-400 hidden sm:inline">| Arrastra para mover · Rueda para zoom</span>
+              <span class="text-slate-400 hidden sm:inline">| Arrastra: mover · Rueda/pellizco: zoom · Espacio: simular · ←/→: ±1°</span>
             </div>
             <div class="bg-white/95 backdrop-blur-sm border border-slate-300 rounded px-2.5 py-1 text-[10.5px] font-num text-slate-700 shadow-sm">
               Ángulo transmisión μ = <span id="hud_mu" class="font-bold">0.0°</span>
@@ -394,11 +389,12 @@
           </div>
 
           <!-- Mensaje de Error si el mecanismo no cierra -->
-          <div id="assemblyErrorOverlay" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-6 text-center">
+          <div id="assemblyErrorOverlay" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-6 text-center">
             <div class="bg-white border-2 border-rose-500 rounded-xl p-5 max-w-md shadow-xl">
               <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-2 font-bold text-lg">!</div>
               <h3 class="font-bold text-slate-900 text-sm">Configuración Geométrica Imposible</h3>
               <p id="assemblyErrorMsg" class="text-xs text-slate-600 mt-1">Para el ángulo θ₂ seleccionado, los eslabones L₃ y L₄ no alcanzan a conectarse (el lazo vectorial no cierra).</p>
+              <p id="assemblyRangeMsg" class="text-[11px] font-num text-slate-700 mt-2"></p>
               <p class="text-[11px] text-blue-700 mt-2 font-medium">Ajusta θ₂ dentro del rango admisible o modifica las longitudes de los eslabones.</p>
             </div>
           </div>
@@ -536,7 +532,7 @@
             </p>
             <label class="flex items-center gap-1.5 text-[11px] font-medium text-slate-800 pt-1">
               <input type="checkbox" id="chk_hideHud" class="rounded text-amber-600">
-              <span>Ocultar respuestas en el HUD del lienzo mientras practico</span>
+              <span>Ocultar resultados (HUD, pestañas de solución y etiquetas del lienzo) mientras practico</span>
             </label>
           </div>
 
@@ -653,9 +649,13 @@
         vel: true,
         acc: false,
         force: true,
-        trace: true
+        trace: true,
+        weight: false
       },
-      hideHud: false
+      hideHud: false,
+      integrateAlpha: false,
+      rafId: null,
+      lastValid: null
     };
 
     const PRESETS = {
@@ -669,7 +669,7 @@
       },
       double_rocker: {
         x2: 0, y2: 0, x4: 0.32, y4: 0, L2: 0.28, L3: 0.14, L4: 0.30, circuit: 1,
-        theta2Deg: 115, omega2: 5, alpha2: -8, m2: 1.8, m3: 1.0, m4: 2.0, T3: 0, T4: 8
+        theta2Deg: 60, omega2: 5, alpha2: -8, m2: 1.8, m3: 1.0, m4: 2.0, T3: 0, T4: 8
       },
       quick_return: {
         x2: 0, y2: 0, x4: 0.35, y4: 0.12, L2: 0.12, L3: 0.36, L4: 0.24, circuit: 1,
@@ -677,7 +677,7 @@
       },
       non_grashof: {
         x2: 0, y2: 0, x4: 0.42, y4: 0, L2: 0.22, L3: 0.20, L4: 0.25, circuit: 1,
-        theta2Deg: 85, omega2: 6, alpha2: 5, m2: 1.4, m3: 1.4, m4: 1.5, T3: 0, T4: -5
+        theta2Deg: 45, omega2: 6, alpha2: 5, m2: 1.4, m3: 1.4, m4: 1.5, T3: 0, T4: -5
       },
       inclined_ground: {
         x2: 0.05, y2: 0.05, x4: 0.42, y4: 0.20, L2: 0.14, L3: 0.34, L4: 0.24, circuit: 1,
@@ -747,26 +747,145 @@
 
     /**
      * Evalúa la condición de Grashof y clasifica el mecanismo.
+     * Detecta el caso límite (s+l = p+q, punto de cambio) y los empates de longitud mínima.
      */
     function evaluateGrashof(L1, L2, L3, L4) {
-      const links = [L1, L2, L3, L4].sort((a, b) => a - b);
-      const s = links[0];
-      const p = links[1];
-      const q = links[2];
-      const l = links[3];
+      const arr = [L1, L2, L3, L4];
+      const links = [...arr].sort((a, b) => a - b);
+      const s = links[0], p = links[1], q = links[2], l = links[3];
       const isGrashof = (s + l) <= (p + q) + 1e-9;
+      const isChange = Math.abs((s + l) - (p + q)) <= 1e-6;
+      const nMin = arr.filter(v => Math.abs(v - s) < 1e-6).length;
 
       let type = '';
-      if (!isGrashof) {
-        type = 'Triple Balancín (No-Grashof)';
-      } else {
-        if (Math.abs(s - L1) < 1e-6) type = 'Doble Manivela (Arrastre)';
-        else if (Math.abs(s - L2) < 1e-6) type = 'Manivela-Balancín';
-        else if (Math.abs(s - L3) < 1e-6) type = 'Doble Balancín de Grashof';
-        else if (Math.abs(s - L4) < 1e-6) type = 'Balancín-Manivela';
-        else type = 'Mecanismo de Grashof';
+      if (!isGrashof) type = 'Triple Balancín (No-Grashof)';
+      else if (nMin > 1) type = 'Caso especial (varios eslabones mínimos iguales)';
+      else if (Math.abs(s - L1) < 1e-6) type = 'Doble Manivela (Arrastre)';
+      else if (Math.abs(s - L2) < 1e-6) type = 'Manivela-Balancín';
+      else if (Math.abs(s - L3) < 1e-6) type = 'Doble Balancín de Grashof';
+      else type = 'Balancín-Manivela';
+      if (isGrashof && isChange) type += ' · punto de cambio';
+      return { s, p, q, l, isGrashof, isChange, nMin, type };
+    }
+
+    /**
+     * ----- Utilidades de posición ligeras (solo discriminantes de Freudenstein) -----
+     */
+    function positionDiscriminants(st, th2deg) {
+      const { L1, L2, L3, L4, theta1 } = st;
+      const t = th2deg * DEG2RAD - theta1;
+      const K1 = L1 / L2, K2 = L1 / L4;
+      const K3 = (L2 * L2 - L3 * L3 + L4 * L4 + L1 * L1) / (2 * L2 * L4);
+      const K4 = L1 / L3;
+      const K5 = (L4 * L4 - L1 * L1 - L2 * L2 - L3 * L3) / (2 * L2 * L3);
+      const c = Math.cos(t), s = Math.sin(t);
+      const A = c - K1 - K2 * c + K3, B = -2 * s, C = K1 - (K2 + 1) * c + K3;
+      const D = c - K1 + K4 * c + K5, E = -2 * s, F = K1 + (K4 - 1) * c + K5;
+      return { d4: B * B - 4 * A * C, d3: E * E - 4 * D * F, A, B };
+    }
+    function isAssemblable(st, deg) {
+      const q = positionDiscriminants(st, deg);
+      return q.d4 >= -1e-9 && q.d3 >= -1e-9;
+    }
+    function theta4Quick(st, deg) {
+      const q = positionDiscriminants(st, deg);
+      if (q.d4 < 0) return null;
+      return 2 * Math.atan2(-q.B - st.circuit * Math.sqrt(q.d4), 2 * q.A) + st.theta1;
+    }
+
+    function geomKey() {
+      return [state.x2, state.y2, state.x4, state.y4, state.L2, state.L3, state.L4, state.circuit].join('|');
+    }
+
+    /**
+     * Rangos admisibles de θ₂ (intervalos circulares {a, w}: desde a grados, ancho w).
+     * Los extremos se refinan por bisección. Se cachea por geometría.
+     */
+    const rangeCache = { key: null, val: null };
+    function validThetaRanges(st) {
+      const key = [st.x2, st.y2, st.x4, st.y4, st.L1, st.theta1, st.L2, st.L3, st.L4].join('|');
+      if (rangeCache.key === key) return rangeCache.val;
+      const N = 720, step = 360 / N;
+      const ok = new Array(N);
+      let nOk = 0;
+      for (let i = 0; i < N; i++) { ok[i] = isAssemblable(st, i * step); if (ok[i]) nOk++; }
+      let res;
+      if (nOk === N) res = { full: true, none: false, intervals: [] };
+      else if (nOk === 0) res = { full: false, none: true, intervals: [] };
+      else {
+        const refine = (good, bad) => {
+          let g = good, b = bad;
+          for (let k = 0; k < 40; k++) { const m = (g + b) / 2; if (isAssemblable(st, m)) g = m; else b = m; }
+          return g;
+        };
+        const ints = [];
+        for (let i = 0; i < N; i++) {
+          if (ok[i] && !ok[(i + N - 1) % N]) {
+            let j = i;
+            while (ok[(j + 1) % N]) j++;
+            const aU = refine(i * step, (i - 1) * step);
+            const bU = refine(j * step, (j + 1) * step);
+            ints.push({ a: normalizeAngleDeg360(aU), w: bU - aU });
+          }
+        }
+        ints.sort((p, q) => p.a - q.a);
+        res = { full: false, none: false, intervals: ints };
       }
-      return { s, p, q, l, isGrashof, type };
+      rangeCache.key = key; rangeCache.val = res;
+      return res;
+    }
+    function rangeFor(r, deg) {
+      for (const iv of r.intervals) {
+        const u = (((deg - iv.a) % 360) + 360) % 360;
+        if (u <= iv.w + 1e-9) return { iv, u };
+      }
+      return null;
+    }
+    function rangesLabel(r) {
+      if (r.full) return '0°–360° (rotación completa)';
+      if (r.none) return 'ninguno';
+      return r.intervals.map(iv => {
+        const e = iv.a + iv.w;
+        return `[${iv.a.toFixed(1)}°, ${(e > 360 ? e - 360 : e).toFixed(1)}°]${e > 360 ? ' (pasa por 0°)' : ''}`;
+      }).join(' ∪ ');
+    }
+    function rangeSummaryText(st) {
+      const r = validThetaRanges(st);
+      if (r.none) return 'Ningún θ₂ es admisible: los eslabones no pueden ensamblarse con esta geometría.';
+      return `θ₂ admisible: ${rangesLabel(r)}`;
+    }
+
+    /**
+     * Factor de retorno rápido para manivela-balancín (L₂ más corto, Grashof).
+     * Se barre θ₂ y se localizan los extremos de θ₄.
+     */
+    const qrCache = { key: null, val: null };
+    function quickReturnInfo(g) {
+      if (!g.isGrashof || g.nMin !== 1 || Math.abs(g.s - state.L2) > 1e-6) return null;
+      const key = geomKey();
+      if (qrCache.key === key) return qrCache.val;
+      const N = 1440, stp = 0.25;
+      const out = [];
+      let acc = 0, lastRaw = null, val = null, fail = false;
+      for (let i = 0; i < N; i++) {
+        const raw = theta4Quick(state, i * stp);
+        if (raw === null) { fail = true; break; }
+        if (lastRaw === null) acc = raw;
+        else { let d = raw - lastRaw; d = Math.atan2(Math.sin(d), Math.cos(d)); acc += d; }
+        lastRaw = raw; out.push(acc);
+      }
+      if (!fail) {
+        let imin = 0, imax = 0;
+        for (let i = 1; i < N; i++) { if (out[i] < out[imin]) imin = i; if (out[i] > out[imax]) imax = i; }
+        const a1 = (((imax - imin) % N + N) % N) * stp;
+        const a2 = 360 - a1;
+        const lo = Math.min(a1, a2), hi = Math.max(a1, a2);
+        if (lo > 1e-6) {
+          val = `Retorno rápido: ida ${a1.toFixed(1)}° / vuelta ${a2.toFixed(1)}° de θ₂ → Q = ${(hi / lo).toFixed(2)} · β = ${Math.abs(a1 - 180).toFixed(1)}° · oscilación del balancín ψ = ${((out[imax] - out[imin]) * RAD2DEG).toFixed(1)}°`;
+        }
+      }
+      qrCache.key = key; qrCache.val = val;
+      return val;
     }
 
     /**
@@ -1141,24 +1260,14 @@
     }
 
     /**
-     * Calcula el desplazamiento en píxeles de pantalla para un vector físico (vx, vy)
-     * garantizando una longitud visual óptima entre minPx y maxPx.
+     * Escala LINEAL: la longitud en pantalla es proporcional a la magnitud física
+     * (el mayor vector de la categoría mide maxPx·multiplicador). Sin longitud mínima artificial.
      */
-    function computeScaledScreenVector(vx, vy, maxCategoryMag, multiplier, minPx = 45, maxPx = 110) {
+    function computeScaledScreenVector(vx, vy, maxCategoryMag, multiplier, maxPx = 110) {
       const mag = Math.hypot(vx, vy);
-      if (mag < 1e-6 || maxCategoryMag < 1e-6) return null;
-
-      const ratio = mag / maxCategoryMag;
-      const targetLenPx = (minPx + ratio * (maxPx - minPx)) * multiplier;
-      const ux = vx / mag;
-      const uy = vy / mag;
-
-      return {
-        dx: ux * targetLenPx,
-        dy: -uy * targetLenPx,
-        lenPx: targetLenPx,
-        pxPerUnit: targetLenPx / mag
-      };
+      if (mag < 1e-9 || maxCategoryMag < 1e-9) return null;
+      const pxPerUnit = (maxPx * multiplier) / maxCategoryMag;
+      return { dx: vx * pxPerUnit, dy: -vy * pxPerUnit, lenPx: mag * pxPerUnit, pxPerUnit };
     }
 
     function drawFixedSupport(wx, wy, label) {
@@ -1305,6 +1414,16 @@
       ctx.restore();
     }
 
+    function drawGhostPose(sol) {
+      const { O2, O4, A_pt: A, B_pt: B } = sol.pos;
+      ctx.save();
+      ctx.globalAlpha = 0.28;
+      drawLink(O2, A, '#3b82f6', 8);
+      drawLink(A, B, '#10b981', 8);
+      drawLink(O4, B, '#f59e0b', 8);
+      ctx.restore();
+    }
+
     function renderCanvas() {
       const wrapper = document.getElementById('canvasWrapper');
       const rect = wrapper.getBoundingClientRect();
@@ -1329,12 +1448,15 @@
       if (!sol || !sol.valid) {
         errOverlay.classList.remove('hidden');
         document.getElementById('assemblyErrorMsg').textContent = sol ? sol.reason : 'Error de configuración.';
+        document.getElementById('assemblyRangeMsg').textContent = rangeSummaryText(state);
+        if (state.lastValid && state.lastValid.key === geomKey()) drawGhostPose(state.lastValid.sol);
         drawFixedSupport(state.x2, state.y2, 'O₂');
         drawFixedSupport(state.x4, state.y4, 'O₄');
         return;
       }
       errOverlay.classList.add('hidden');
 
+      const H = state.hideHud; // modo práctica: las etiquetas no revelan valores
       const { O2, O4, A_pt: A, B_pt: B, G2, G3, G4 } = sol.pos;
       const pO2 = worldToScreen(O2.x, O2.y);
       const pO4 = worldToScreen(O4.x, O4.y);
@@ -1383,12 +1505,13 @@
       drawCGMarker(G3.x, G3.y, 'G₃');
       drawCGMarker(G4.x, G4.y, 'G₄');
 
-      // 7. Arcos de Torque
+      // 7. Arcos de Torque (T₂ motor, T₃ en acoplador, T₄ en balancín)
       const T2_disp = state.solveT2 ? sol.kin.T2_req : state.T2_known;
-      drawTorqueArc(O2.x, O2.y, T2_disp, '#e11d48', `T₂=${T2_disp.toFixed(1)}Nm`);
+      drawTorqueArc(O2.x, O2.y, T2_disp, '#e11d48', H ? 'T₂' : `T₂=${T2_disp.toFixed(1)}Nm`);
+      drawTorqueArc(G3.x, G3.y, state.T3, '#059669', `T₃=${state.T3.toFixed(1)}Nm`);
       drawTorqueArc(O4.x, O4.y, state.T4, '#d97706', `T₄=${state.T4.toFixed(1)}Nm`);
 
-      // 8. Capas de Vectores con Escalado Dinámico Normalizado en Pantalla
+      // 8. Capas de Vectores (escala LINEAL por categoría)
       const mult = state.vecScale;
       const pA = worldToScreen(A.x, A.y);
       const pB = worldToScreen(B.x, B.y);
@@ -1396,90 +1519,77 @@
       const pG3 = worldToScreen(G3.x, G3.y);
       const pG4 = worldToScreen(G4.x, G4.y);
 
+      const showWeight = state.layers.weight && state.gravity > 0;
       document.getElementById('leg_vel').classList.toggle('hidden', !state.layers.vel);
       document.getElementById('leg_acc').classList.toggle('hidden', !state.layers.acc);
       document.getElementById('leg_force').classList.toggle('hidden', !state.layers.force);
-      const anyLayer = state.layers.vel || state.layers.acc || state.layers.force;
+      document.getElementById('leg_weight').classList.toggle('hidden', !showWeight);
+      const anyLayer = state.layers.vel || state.layers.acc || state.layers.force || showWeight;
       document.getElementById('vectorLegend').classList.toggle('hidden', !anyLayer);
 
-      // CAPA 1: VECTORES DE VELOCIDAD (Cian / Azul brillante)
+      // CAPA 1: VELOCIDADES
       if (state.layers.vel) {
-        const maxVel = Math.max(
-          sol.vel.vA.mag,
-          sol.vel.vB.mag,
-          sol.vel.vG2.mag,
-          sol.vel.vG3.mag,
-          sol.vel.vG4.mag,
-          1e-6
-        );
-        const refPxPerUnit = (110 * mult) / maxVel;
-        document.getElementById('leg_vel_scale').textContent = `~${refPxPerUnit.toFixed(1)} px/(m/s)`;
+        const maxVel = Math.max(sol.vel.vA.mag, sol.vel.vB.mag, sol.vel.vG2.mag, sol.vel.vG3.mag, sol.vel.vG4.mag, 1e-6);
+        document.getElementById('leg_vel_scale').textContent = `${((110 * mult) / maxVel).toFixed(1)} px/(m/s)`;
 
         const velItems = [
-          { origin: pA, vec: sol.vel.vA, lbl: `v_A=${sol.vel.vA.mag.toFixed(2)} m/s`, dashed: false, off: { x: 0, y: -6 } },
-          { origin: pB, vec: sol.vel.vB, lbl: `v_B=${sol.vel.vB.mag.toFixed(2)} m/s`, dashed: false, off: { x: 0, y: -6 } },
-          { origin: pG2, vec: sol.vel.vG2, lbl: `v_G2`, dashed: true, off: { x: 0, y: 0 } },
-          { origin: pG3, vec: sol.vel.vG3, lbl: `v_G3=${sol.vel.vG3.mag.toFixed(2)}`, dashed: true, off: { x: 0, y: 0 } },
-          { origin: pG4, vec: sol.vel.vG4, lbl: `v_G4`, dashed: true, off: { x: 0, y: 0 } }
+          { origin: pA, vec: sol.vel.vA, lbl: H ? 'v_A' : `v_A=${sol.vel.vA.mag.toFixed(2)} m/s`, dashed: false, off: { x: 0, y: -6 } },
+          { origin: pB, vec: sol.vel.vB, lbl: H ? 'v_B' : `v_B=${sol.vel.vB.mag.toFixed(2)} m/s`, dashed: false, off: { x: 0, y: -6 } },
+          { origin: pG2, vec: sol.vel.vG2, lbl: 'v_G2', dashed: true, off: { x: 0, y: 0 } },
+          { origin: pG3, vec: sol.vel.vG3, lbl: H ? 'v_G3' : `v_G3=${sol.vel.vG3.mag.toFixed(2)}`, dashed: true, off: { x: 0, y: 0 } },
+          { origin: pG4, vec: sol.vel.vG4, lbl: 'v_G4', dashed: true, off: { x: 0, y: 0 } }
         ];
-
         velItems.forEach(item => {
-          const sv = computeScaledScreenVector(item.vec.x, item.vec.y, maxVel, mult, 45, 110);
-          if (sv) {
-            drawArrow(ctx, item.origin.x, item.origin.y, item.origin.x + sv.dx, item.origin.y + sv.dy, '#0284c7', item.lbl, item.dashed, item.off);
-          }
+          const sv = computeScaledScreenVector(item.vec.x, item.vec.y, maxVel, mult, 110);
+          if (sv) drawArrow(ctx, item.origin.x, item.origin.y, item.origin.x + sv.dx, item.origin.y + sv.dy, '#0284c7', item.lbl, item.dashed, item.off);
         });
       }
 
-      // CAPA 2: VECTORES DE ACELERACIÓN (Ámbar / Naranja vibrante)
+      // CAPA 2: ACELERACIONES
       if (state.layers.acc) {
-        const maxAcc = Math.max(
-          sol.acc.aA.mag,
-          sol.acc.aB.mag,
-          sol.acc.aG3.mag,
-          1e-6
-        );
-        const refAccScale = (105 * mult) / maxAcc;
-        document.getElementById('leg_acc_scale').textContent = `~${refAccScale.toFixed(2)} px/(m/s²)`;
+        const maxAcc = Math.max(sol.acc.aA.mag, sol.acc.aB.mag, sol.acc.aG3.mag, 1e-6);
+        document.getElementById('leg_acc_scale').textContent = `${((105 * mult) / maxAcc).toFixed(2)} px/(m/s²)`;
 
         const accItems = [
-          { origin: pA, vec: sol.acc.aA, lbl: `a_A=${sol.acc.aA.mag.toFixed(1)} m/s²`, dashed: false, off: { x: 6, y: 12 } },
-          { origin: pB, vec: sol.acc.aB, lbl: `a_B=${sol.acc.aB.mag.toFixed(1)} m/s²`, dashed: false, off: { x: 6, y: 12 } },
-          { origin: pG3, vec: sol.acc.aG3, lbl: `a_G3=${sol.acc.aG3.mag.toFixed(1)}`, dashed: true, off: { x: 6, y: 10 } }
+          { origin: pA, vec: sol.acc.aA, lbl: H ? 'a_A' : `a_A=${sol.acc.aA.mag.toFixed(1)} m/s²`, dashed: false, off: { x: 6, y: 12 } },
+          { origin: pB, vec: sol.acc.aB, lbl: H ? 'a_B' : `a_B=${sol.acc.aB.mag.toFixed(1)} m/s²`, dashed: false, off: { x: 6, y: 12 } },
+          { origin: pG3, vec: sol.acc.aG3, lbl: H ? 'a_G3' : `a_G3=${sol.acc.aG3.mag.toFixed(1)}`, dashed: true, off: { x: 6, y: 10 } }
         ];
-
         accItems.forEach(item => {
-          const sa = computeScaledScreenVector(item.vec.x, item.vec.y, maxAcc, mult, 45, 105);
-          if (sa) {
-            drawArrow(ctx, item.origin.x, item.origin.y, item.origin.x + sa.dx, item.origin.y + sa.dy, '#d97706', item.lbl, item.dashed, item.off);
-          }
+          const sa = computeScaledScreenVector(item.vec.x, item.vec.y, maxAcc, mult, 105);
+          if (sa) drawArrow(ctx, item.origin.x, item.origin.y, item.origin.x + sa.dx, item.origin.y + sa.dy, '#d97706', item.lbl, item.dashed, item.off);
         });
       }
 
-      // CAPA 3: REACCIONES EN PASADORES (Rojo Coral de alto contraste)
+      // CAPA 3: REACCIONES EN PASADORES
       if (state.layers.force) {
-        const maxForce = Math.max(
-          sol.kin.F12.mag,
-          sol.kin.F23.mag,
-          sol.kin.F34.mag,
-          sol.kin.F14.mag,
-          1e-6
-        );
-        const refForceScale = (110 * mult) / maxForce;
-        document.getElementById('leg_force_scale').textContent = `~${refForceScale.toFixed(2)} px/N`;
+        const maxForce = Math.max(sol.kin.F12.mag, sol.kin.F23.mag, sol.kin.F34.mag, sol.kin.F14.mag, 1e-6);
+        document.getElementById('leg_force_scale').textContent = `${((110 * mult) / maxForce).toFixed(2)} px/N`;
 
         const forceItems = [
-          { origin: pO2, vec: sol.kin.F12, lbl: `F₁₂=${sol.kin.F12.mag.toFixed(1)} N`, off: { x: -4, y: 12 } },
-          { origin: pA,  vec: sol.kin.F23, lbl: `F₂₃=${sol.kin.F23.mag.toFixed(1)} N`, off: { x: -6, y: 14 } },
-          { origin: pB,  vec: sol.kin.F34, lbl: `F₃₄=${sol.kin.F34.mag.toFixed(1)} N`, off: { x: 6, y: 14 } },
-          { origin: pO4, vec: sol.kin.F14, lbl: `F₁₄=${sol.kin.F14.mag.toFixed(1)} N`, off: { x: 4, y: 12 } }
+          { origin: pO2, vec: sol.kin.F12, lbl: H ? 'F₁₂' : `F₁₂=${sol.kin.F12.mag.toFixed(1)} N`, off: { x: -4, y: 12 } },
+          { origin: pA,  vec: sol.kin.F23, lbl: H ? 'F₂₃' : `F₂₃=${sol.kin.F23.mag.toFixed(1)} N`, off: { x: -6, y: 14 } },
+          { origin: pB,  vec: sol.kin.F34, lbl: H ? 'F₃₄' : `F₃₄=${sol.kin.F34.mag.toFixed(1)} N`, off: { x: 6, y: 14 } },
+          { origin: pO4, vec: sol.kin.F14, lbl: H ? 'F₁₄' : `F₁₄=${sol.kin.F14.mag.toFixed(1)} N`, off: { x: 4, y: 12 } }
         ];
-
         forceItems.forEach(item => {
-          const sf = computeScaledScreenVector(item.vec.x, item.vec.y, maxForce, mult, 48, 110);
-          if (sf) {
-            drawArrow(ctx, item.origin.x, item.origin.y, item.origin.x + sf.dx, item.origin.y + sf.dy, '#e11d48', item.lbl, false, item.off);
-          }
+          const sf = computeScaledScreenVector(item.vec.x, item.vec.y, maxForce, mult, 110);
+          if (sf) drawArrow(ctx, item.origin.x, item.origin.y, item.origin.x + sf.dx, item.origin.y + sf.dy, '#e11d48', item.lbl, false, item.off);
+        });
+      }
+
+      // CAPA 4: PESOS (aplicados en los CG; hacia abajo)
+      if (showWeight) {
+        const ws = [
+          { o: pG2, w: state.m2 * state.gravity, l: 'W₂' },
+          { o: pG3, w: state.m3 * state.gravity, l: 'W₃' },
+          { o: pG4, w: state.m4 * state.gravity, l: 'W₄' }
+        ];
+        const maxW = Math.max(...ws.map(x => x.w), 1e-6);
+        document.getElementById('leg_weight_scale').textContent = `${((90 * mult) / maxW).toFixed(2)} px/N`;
+        ws.forEach(item => {
+          const sw = computeScaledScreenVector(0, -item.w, maxW, mult, 90);
+          if (sw) drawArrow(ctx, item.o.x, item.o.y, item.o.x + sw.dx, item.o.y + sw.dy, '#475569', `${item.l}=${item.w.toFixed(1)} N`, false, { x: 6, y: 0 });
         });
       }
     }
@@ -1489,6 +1599,55 @@
      * ACTUALIZACIÓN DE INTERFAZ Y SOLUCIONADOR ANALÍTICO
      * ============================================================================
      */
+    const PANE_IDS = ['pos_constants', 'pos_angles', 'pos_coords', 'vel_matrix', 'vel_omegas', 'vel_linear',
+      'acc_matrix', 'acc_alphas', 'acc_linear', 'kin_torque_summary', 'kin_forces', 'kin_fbd_equations'];
+    function setPanes(html) {
+      PANE_IDS.forEach(id => { document.getElementById(id).innerHTML = html; });
+    }
+
+    function updateBannerExtra(grashof) {
+      const el = document.getElementById('grashofExtra');
+      const lines = [];
+      if (grashof.isGrashof && grashof.isChange) lines.push('⚠ Caso límite s+l = p+q (punto de cambio): existen posiciones singulares donde el mecanismo puede bifurcarse.');
+      if (grashof.isGrashof && grashof.nMin > 1) lines.push('Hay varios eslabones mínimos de igual longitud: clasificación de caso especial.');
+      const qr = quickReturnInfo(grashof);
+      if (qr) lines.push(qr);
+      el.innerHTML = lines.map(t => `<div>${t}</div>`).join('');
+      el.classList.toggle('hidden', lines.length === 0);
+    }
+
+    function updateRangeUI() {
+      const r = validThetaRanges(state);
+      const bar = document.getElementById('rangeBar');
+      const txt = document.getElementById('rangeText');
+      const OK = '#34d399', BAD = '#fda4af';
+      if (r.full) {
+        bar.style.background = OK;
+        txt.textContent = 'θ₂ admisible: 0°–360° (rotación completa del eslabón de entrada)';
+      } else if (r.none) {
+        bar.style.background = BAD;
+        txt.textContent = 'Ningún θ₂ es admisible: los eslabones no pueden ensamblarse.';
+      } else {
+        const segs = [];
+        r.intervals.forEach(iv => {
+          const e = iv.a + iv.w;
+          if (e <= 360) segs.push([iv.a, e]);
+          else { segs.push([iv.a, 360]); segs.push([0, e - 360]); }
+        });
+        segs.sort((p, q) => p[0] - q[0]);
+        const stops = [];
+        let pos = 0;
+        segs.forEach(([s, e]) => {
+          if (s > pos) stops.push(`${BAD} ${(pos / 3.6).toFixed(3)}% ${(s / 3.6).toFixed(3)}%`);
+          stops.push(`${OK} ${(s / 3.6).toFixed(3)}% ${(e / 3.6).toFixed(3)}%`);
+          pos = e;
+        });
+        if (pos < 360) stops.push(`${BAD} ${(pos / 3.6).toFixed(3)}% 100%`);
+        bar.style.background = `linear-gradient(to right, ${stops.join(', ')})`;
+        txt.textContent = `θ₂ admisible: ${rangesLabel(r)} — el eslabón de entrada solo oscila`;
+      }
+    }
+
     function updateSolverUI(sol) {
       const grashof = evaluateGrashof(state.L1, state.L2, state.L3, state.L4);
       const banner = document.getElementById('statusBanner');
@@ -1511,15 +1670,13 @@
         gDesc.className = 'text-amber-800 mt-1 font-num text-[11px]';
         gDesc.textContent = `s+l = ${(grashof.s + grashof.l).toFixed(3)} m > p+q = ${(grashof.p + grashof.q).toFixed(3)} m`;
       }
+      updateBannerExtra(grashof);
+      updateRangeUI();
 
       if (!sol || !sol.valid) {
         document.getElementById('hud_t2').textContent = `${state.theta2Deg.toFixed(1)}°`;
-        document.getElementById('hud_t3').textContent = 'N/A';
-        document.getElementById('hud_t4').textContent = 'N/A';
-        document.getElementById('hud_w3').textContent = 'N/A';
-        document.getElementById('hud_w4').textContent = 'N/A';
-        document.getElementById('hud_T2').textContent = 'N/A';
-        document.getElementById('hud_mu').textContent = 'N/A';
+        ['hud_t3', 'hud_t4', 'hud_w3', 'hud_w4', 'hud_T2', 'hud_mu'].forEach(id => { document.getElementById(id).textContent = 'N/A'; });
+        setPanes(`<div class="text-[11px] text-rose-800 bg-rose-50 border border-rose-200 rounded p-2 font-sans">Sin solución en esta posición. ${sol ? sol.reason : ''}<br><span class="font-num">${rangeSummaryText(state)}</span></div>`);
         return;
       }
 
@@ -1527,19 +1684,16 @@
 
       if (state.hideHud) {
         document.getElementById('hud_t2').textContent = `${state.theta2Deg.toFixed(1)}°`;
-        document.getElementById('hud_t3').textContent = '???';
-        document.getElementById('hud_t4').textContent = '???';
-        document.getElementById('hud_w3').textContent = '???';
-        document.getElementById('hud_w4').textContent = '???';
-        document.getElementById('hud_T2').textContent = '???';
-      } else {
-        document.getElementById('hud_t2').textContent = `${state.theta2Deg.toFixed(1)}°`;
-        document.getElementById('hud_t3').textContent = `${normalizeAngleDeg360(pos.theta3 * RAD2DEG).toFixed(2)}°`;
-        document.getElementById('hud_t4').textContent = `${normalizeAngleDeg360(pos.theta4 * RAD2DEG).toFixed(2)}°`;
-        document.getElementById('hud_w3').textContent = vel.w3.toFixed(3);
-        document.getElementById('hud_w4').textContent = vel.w4.toFixed(3);
-        document.getElementById('hud_T2').textContent = kin.T2_req.toFixed(3);
+        ['hud_t3', 'hud_t4', 'hud_w3', 'hud_w4', 'hud_T2', 'hud_mu'].forEach(id => { document.getElementById(id).textContent = '???'; });
+        setPanes('<div class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded p-2 font-sans">🔒 Resultados ocultos (modo práctica). Desmarca la casilla en «★ Práctica» para ver la solución.</div>');
+        return;
       }
+      document.getElementById('hud_t2').textContent = `${state.theta2Deg.toFixed(1)}°`;
+      document.getElementById('hud_t3').textContent = `${normalizeAngleDeg360(pos.theta3 * RAD2DEG).toFixed(2)}°`;
+      document.getElementById('hud_t4').textContent = `${normalizeAngleDeg360(pos.theta4 * RAD2DEG).toFixed(2)}°`;
+      document.getElementById('hud_w3').textContent = vel.w3.toFixed(3);
+      document.getElementById('hud_w4').textContent = vel.w4.toFixed(3);
+      document.getElementById('hud_T2').textContent = kin.T2_req.toFixed(3);
       document.getElementById('hud_mu').textContent = `${(pos.mu * RAD2DEG).toFixed(1)}°`;
 
       // Pestaña 1: Posición
@@ -1764,6 +1918,20 @@
       document.getElementById('in_T2_known').value = state.T2_known;
     }
 
+    function updateAnimNote() {
+      const el = document.getElementById('animNote');
+      const lines = [];
+      if (state.playing) {
+        if (!state.integrateAlpha && Math.abs(state.alpha2) > 1e-9) {
+          lines.push(`Simulación en curso: se aplica α₂ = 0 (ω₂ constante). Al pausar se vuelve a usar α₂ = ${state.alpha2} rad/s².`);
+        }
+        const r = validThetaRanges(state);
+        if (!r.full && !r.none) lines.push('El eslabón de entrada solo oscila: la simulación rebota en los límites y ω₂ cambia de signo.');
+      }
+      el.innerHTML = lines.map(t => `<div>${t}</div>`).join('');
+      el.classList.toggle('hidden', lines.length === 0);
+    }
+
     function recomputeAndRender(recordTrace = false) {
       if (state.autoInertia) {
         state.I2 = (1 / 12) * state.m2 * state.L2 * state.L2;
@@ -1774,11 +1942,19 @@
         document.getElementById('in_I4').value = state.I4.toFixed(5);
       }
 
-      latestSolution = solveMechanism(state);
-      if (recordTrace && latestSolution && latestSolution.valid) {
-        state.tracePoints.push({ x: latestSolution.pos.G3.x, y: latestSolution.pos.G3.y });
-        if (state.tracePoints.length > 600) state.tracePoints.shift();
+      // Coherencia animación/dinámica: durante la simulación, con ω₂ constante, α₂ efectivo = 0
+      const solveState = (state.playing && !state.integrateAlpha && state.alpha2 !== 0)
+        ? Object.assign({}, state, { alpha2: 0 })
+        : state;
+      latestSolution = solveMechanism(solveState);
+      if (latestSolution && latestSolution.valid) {
+        state.lastValid = { sol: latestSolution, key: geomKey() };
+        if (recordTrace) {
+          state.tracePoints.push({ x: latestSolution.pos.G3.x, y: latestSolution.pos.G3.y });
+          if (state.tracePoints.length > 600) state.tracePoints.shift();
+        }
       }
+      updateAnimNote();
       updateSolverUI(latestSolution);
       renderCanvas();
     }
@@ -1803,33 +1979,152 @@
       recomputeAndRender(false);
     }
 
+    function setAutoInertia(on) {
+      state.autoInertia = on;
+      document.getElementById('chk_autoInertia').checked = on;
+      ['I2', 'I3', 'I4'].forEach(k => { document.getElementById(`in_${k}`).disabled = on; });
+    }
+
+    function setTheta2(deg) {
+      state.theta2Deg = normalizeAngleDeg360(deg);
+      document.getElementById('in_theta2').value = state.theta2Deg.toFixed(1);
+      document.getElementById('slider_theta2').value = state.theta2Deg;
+    }
+    function setOmega2(v) {
+      state.omega2 = v;
+      document.getElementById('in_omega2').value = String(+v.toFixed(3));
+    }
+
+    // Si θ₂ cae fuera de los rangos admisibles, lo lleva al extremo admisible más cercano.
+    function snapToAdmissible() {
+      const r = validThetaRanges(state);
+      if (r.full) return true;
+      if (r.none) return false;
+      if (rangeFor(r, state.theta2Deg)) return true;
+      let best = null, bestD = Infinity;
+      r.intervals.forEach(iv => {
+        const m = Math.min(0.05, iv.w / 4);
+        [iv.a + m, iv.a + iv.w - m].forEach(c => {
+          const d = Math.abs(((c - state.theta2Deg + 540) % 360) - 180);
+          if (d < bestD) { bestD = d; best = c; }
+        });
+      });
+      setTheta2(best);
+      return true;
+    }
+
     function loadPreset(key) {
       const p = PRESETS[key];
       if (!p) return;
       Object.assign(state, p);
       state.L1 = Math.hypot(state.x4 - state.x2, state.y4 - state.y2);
       state.theta1 = Math.atan2(state.y4 - state.y2, state.x4 - state.x2);
+      state.cg2 = state.cg3 = state.cg4 = 0.5;
       state.tracePoints = [];
       syncInputsFromState();
+      setAutoInertia(true);
+      document.getElementById('inertiaNote').classList.add('hidden');
+      snapToAdmissible();
       centerView();
       recomputeAndRender(false);
     }
 
+    /**
+     * Bucle de animación.
+     * - Eslabón de entrada con rotación completa: gira continuamente.
+     * - Eslabón de entrada oscilante: rebota en los límites del rango admisible (ω₂ cambia de signo).
+     * - Opcional: integra ω₂ con α₂ (checkbox).
+     */
     function animationLoop(timestamp) {
       if (state.playing) {
         if (state.lastTimestamp !== null) {
           const dt = Math.min(0.05, (timestamp - state.lastTimestamp) / 1000);
-          const w_eff = Math.abs(state.omega2) < 0.05 ? 3.0 : state.omega2;
-          state.theta2Deg = normalizeAngleDeg360(state.theta2Deg + (w_eff * RAD2DEG) * dt);
-          document.getElementById('in_theta2').value = state.theta2Deg.toFixed(1);
-          document.getElementById('slider_theta2').value = state.theta2Deg;
+          if (state.integrateAlpha) {
+            setOmega2(Math.max(-60, Math.min(60, state.omega2 + state.alpha2 * dt)));
+          }
+          const dTheta = state.omega2 * RAD2DEG * dt;
+          const r = validThetaRanges(state);
+          if (r.none) {
+            stopPlaying();
+            return;
+          } else if (r.full) {
+            setTheta2(state.theta2Deg + dTheta);
+          } else {
+            let hit = rangeFor(r, state.theta2Deg);
+            if (!hit) { snapToAdmissible(); hit = rangeFor(r, state.theta2Deg); }
+            if (hit) {
+              const m = Math.min(0.05, hit.iv.w / 4);
+              const lo = m, hi = hit.iv.w - m;
+              let u = hit.u + dTheta, flips = 0;
+              while ((u < lo || u > hi) && flips < 6) {
+                u = u > hi ? 2 * hi - u : 2 * lo - u;
+                flips++;
+              }
+              u = Math.max(lo, Math.min(hi, u));
+              if (flips % 2 === 1) setOmega2(-state.omega2);
+              setTheta2(hit.iv.a + u);
+            }
+          }
           recomputeAndRender(true);
         }
         state.lastTimestamp = timestamp;
-        requestAnimationFrame(animationLoop);
+        state.rafId = requestAnimationFrame(animationLoop);
       } else {
         state.lastTimestamp = null;
       }
+    }
+
+    function syncPlayButton() {
+      document.getElementById('playIcon').textContent = state.playing ? '⏸' : '▶';
+      document.getElementById('playText').textContent = state.playing ? 'Pausar' : 'Simular';
+    }
+    function startPlaying() {
+      if (Math.abs(state.omega2) < 0.05) setOmega2(3.0);
+      if (!snapToAdmissible()) { recomputeAndRender(false); return; }
+      state.playing = true;
+      state.lastTimestamp = null;
+      syncPlayButton();
+      cancelAnimationFrame(state.rafId);
+      state.rafId = requestAnimationFrame(animationLoop);
+      recomputeAndRender(false);
+    }
+    function stopPlaying() {
+      state.playing = false;
+      state.lastTimestamp = null;
+      cancelAnimationFrame(state.rafId);
+      syncPlayButton();
+      recomputeAndRender(false);
+    }
+    function stepTheta(deltaDeg) {
+      setTheta2(state.theta2Deg + deltaDeg);
+      recomputeAndRender(true);
+    }
+    function zoomAt(mx, my, factor) {
+      const worldBefore = screenToWorld(mx, my);
+      state.view.scale = Math.max(80, Math.min(3500, state.view.scale * factor));
+      state.view.offsetX = mx - worldBefore.x * state.view.scale;
+      state.view.offsetY = my + worldBefore.y * state.view.scale;
+      renderCanvas();
+    }
+
+    function applyAria() {
+      const manual = {
+        in_m2: 'Masa m₂ (kg)', in_m3: 'Masa m₃ (kg)', in_m4: 'Masa m₄ (kg)',
+        in_I2: 'Inercia I_G2 (kg·m²)', in_I3: 'Inercia I_G3 (kg·m²)', in_I4: 'Inercia I_G4 (kg·m²)',
+        in_cg2: 'Posición del CG de L₂ (r_G/L)', in_cg3: 'Posición del CG de L₃ (r_G/L)', in_cg4: 'Posición del CG de L₄ (r_G/L)',
+        in_gravity: 'Gravedad (m/s²)', vecScaleSlider: 'Multiplicador de escala de vectores', in_x2: 'O₂x (m)', in_y2: 'O₂y (m)', in_x4: 'O₄x (m)', in_y4: 'O₄y (m)'
+      };
+      document.querySelectorAll('input,select').forEach(el => {
+        if (el.getAttribute('aria-label')) return;
+        if (manual[el.id]) { el.setAttribute('aria-label', manual[el.id]); return; }
+        if (el.labels && el.labels.length) return;
+        const lab = el.parentElement && el.parentElement.querySelector('label');
+        if (lab) el.setAttribute('aria-label', lab.textContent.trim().replace(/\s+/g, ' '));
+      });
+      ['btnStepBack', 'btnStepFwd', 'btnClearTrace', 'btnResetView'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b && !b.getAttribute('aria-label')) b.setAttribute('aria-label', b.getAttribute('title') || b.textContent.trim());
+      });
     }
 
     function bindEvents() {
@@ -1917,8 +2212,13 @@
 
       // Masas, inercias, CG y gravedad
       document.getElementById('chk_autoInertia').addEventListener('change', (e) => {
-        state.autoInertia = e.target.checked;
-        syncInputsFromState();
+        setAutoInertia(e.target.checked);
+        if (state.autoInertia) {
+          // La inercia automática (barra uniforme) exige el CG en el centro
+          state.cg2 = state.cg3 = state.cg4 = 0.5;
+          ['cg2', 'cg3', 'cg4'].forEach(k => { document.getElementById(`in_${k}`).value = 0.5; });
+          document.getElementById('inertiaNote').classList.add('hidden');
+        }
         recomputeAndRender(false);
       });
       document.getElementById('in_gravity').addEventListener('change', (e) => {
@@ -1931,6 +2231,11 @@
           const v = parseFloat(e.target.value);
           if (!isNaN(v) && v >= 0) {
             state[id] = v;
+            // La inercia automática I_G = mL²/12 solo es válida con el CG en el centro de la barra
+            if (id.startsWith('cg') && state.autoInertia && Math.abs(v - 0.5) > 1e-9) {
+              setAutoInertia(false);
+              document.getElementById('inertiaNote').classList.remove('hidden');
+            }
             recomputeAndRender(false);
           }
         });
@@ -1963,24 +2268,26 @@
 
       // Reproducción
       document.getElementById('btnPlayPause').addEventListener('click', () => {
-        state.playing = !state.playing;
-        document.getElementById('playIcon').textContent = state.playing ? '⏸' : '▶';
-        document.getElementById('playText').textContent = state.playing ? 'Pausar' : 'Simular';
-        if (state.playing) requestAnimationFrame(animationLoop);
+        if (state.playing) stopPlaying(); else startPlaying();
       });
 
-      document.getElementById('btnStepBack').addEventListener('click', () => {
-        state.theta2Deg = normalizeAngleDeg360(state.theta2Deg - 1);
-        document.getElementById('in_theta2').value = state.theta2Deg.toFixed(1);
-        document.getElementById('slider_theta2').value = state.theta2Deg;
-        recomputeAndRender(true);
+      document.getElementById('btnStepBack').addEventListener('click', () => stepTheta(-1));
+      document.getElementById('btnStepFwd').addEventListener('click', () => stepTheta(1));
+
+      document.getElementById('chk_integrateAlpha').addEventListener('change', (e) => {
+        state.integrateAlpha = e.target.checked;
+        recomputeAndRender(false);
       });
 
-      document.getElementById('btnStepFwd').addEventListener('click', () => {
-        state.theta2Deg = normalizeAngleDeg360(state.theta2Deg + 1);
-        document.getElementById('in_theta2').value = state.theta2Deg.toFixed(1);
-        document.getElementById('slider_theta2').value = state.theta2Deg;
-        recomputeAndRender(true);
+      // Atajos de teclado (fuera de campos de texto)
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(tag)) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === ' ') { e.preventDefault(); document.getElementById('btnPlayPause').click(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepTheta(e.shiftKey ? 10 : 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepTheta(e.shiftKey ? -10 : -1); }
+        else if (e.key === 'c' || e.key === 'C') { centerView(); renderCanvas(); }
       });
 
       document.getElementById('btnClearTrace').addEventListener('click', () => {
@@ -2005,6 +2312,10 @@
         state.layers.trace = e.target.checked;
         renderCanvas();
       });
+      document.getElementById('layerWeight').addEventListener('change', (e) => {
+        state.layers.weight = e.target.checked;
+        renderCanvas();
+      });
 
       document.getElementById('vecScaleSlider').addEventListener('input', (e) => {
         state.vecScale = parseFloat(e.target.value);
@@ -2012,37 +2323,47 @@
         renderCanvas();
       });
 
-      // Pan y Zoom en el Canvas
-      let isPanning = false;
-      let panStart = { x: 0, y: 0 };
+      // Pan y Zoom en el Canvas (Pointer Events: ratón, lápiz y táctil; pellizco para zoom)
+      const pointers = new Map();
+      let lastPinchDist = null;
+      const pid = (e) => (e.pointerId === undefined ? 0 : e.pointerId);
+      const pinchDist = () => {
+        const p = [...pointers.values()];
+        return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      };
 
-      canvas.addEventListener('mousedown', (e) => {
-        isPanning = true;
-        panStart = { x: e.clientX - state.view.offsetX, y: e.clientY - state.view.offsetY };
+      canvas.addEventListener('pointerdown', (e) => {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* no soportado */ }
+        pointers.set(pid(e), { x: e.clientX, y: e.clientY });
+        lastPinchDist = pointers.size === 2 ? pinchDist() : null;
       });
-      window.addEventListener('mousemove', (e) => {
-        if (!isPanning) return;
-        state.view.offsetX = e.clientX - panStart.x;
-        state.view.offsetY = e.clientY - panStart.y;
-        renderCanvas();
+      canvas.addEventListener('pointermove', (e) => {
+        const id = pid(e);
+        if (!pointers.has(id)) return;
+        const prev = pointers.get(id);
+        pointers.set(id, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          state.view.offsetX += e.clientX - prev.x;
+          state.view.offsetY += e.clientY - prev.y;
+          renderCanvas();
+        } else if (pointers.size === 2) {
+          const p = [...pointers.values()];
+          const d = pinchDist();
+          const rect = canvas.getBoundingClientRect();
+          if (lastPinchDist && d > 0) {
+            zoomAt((p[0].x + p[1].x) / 2 - rect.left, (p[0].y + p[1].y) / 2 - rect.top, d / lastPinchDist);
+          }
+          lastPinchDist = d;
+        }
       });
-      window.addEventListener('mouseup', () => {
-        isPanning = false;
-      });
+      const endPointer = (e) => { pointers.delete(pid(e)); lastPinchDist = null; };
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
 
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         const rect = canvas.getBoundingClientRect();
-        const mx = e.clientX - rect.left;
-        const my = e.clientY - rect.top;
-        const worldBefore = screenToWorld(mx, my);
-
-        const zoomFactor = e.deltaY < 0 ? 1.12 : 0.89;
-        state.view.scale = Math.max(80, Math.min(3500, state.view.scale * zoomFactor));
-
-        state.view.offsetX = mx - worldBefore.x * state.view.scale;
-        state.view.offsetY = my + worldBefore.y * state.view.scale;
-        renderCanvas();
+        zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.12 : 0.89);
       }, { passive: false });
 
       // Navegación de Pestañas
@@ -2066,36 +2387,67 @@
       document.getElementById('chk_hideHud').addEventListener('change', (e) => {
         state.hideHud = e.target.checked;
         updateSolverUI(latestSolution);
+        renderCanvas();
       });
 
       document.getElementById('btnGenProblem').addEventListener('click', () => {
-        const L1 = +(0.30 + Math.random() * 0.20).toFixed(2);
-        const L2 = +(0.10 + Math.random() * 0.08).toFixed(2);
-        const L4 = +(0.20 + Math.random() * 0.12).toFixed(2);
-        const minL3 = Math.max(0.18, Math.abs(L1 - L2 - L4) + 0.06);
-        const L3 = +(minL3 + Math.random() * 0.12).toFixed(2);
+        if (state.playing) stopPlaying();
+        // Genera solo problemas resolubles: manivela-balancín de Grashof (rotación completa),
+        // ensamblables en el θ₂ sorteado y lejos de la singularidad (μ ≥ 12°).
+        let cand = null;
+        for (let attempt = 0; attempt < 800 && !cand; attempt++) {
+          const L1 = +(0.30 + Math.random() * 0.20).toFixed(2);
+          const L2 = +(0.10 + Math.random() * 0.08).toFixed(2);
+          const L4 = +(0.20 + Math.random() * 0.12).toFixed(2);
+          const minL3 = Math.max(0.18, Math.abs(L1 - L2 - L4) + 0.06);
+          const L3 = +(minL3 + Math.random() * 0.12).toFixed(2);
+          const g = evaluateGrashof(L1, L2, L3, L4);
+          if (!g.isGrashof || g.isChange || g.nMin !== 1 || Math.abs(g.s - L2) > 1e-6) continue;
+          const c = {
+            L1, L2, L3, L4,
+            theta2Deg: Math.floor(25 + Math.random() * 300),
+            omega2: Math.floor(5 + Math.random() * 12),
+            alpha2: Math.floor(-15 + Math.random() * 30),
+            m2: +(0.8 + Math.random() * 1.2).toFixed(1),
+            m3: +(1.5 + Math.random() * 2.0).toFixed(1),
+            m4: +(1.2 + Math.random() * 1.5).toFixed(1),
+            T4: Math.floor(-25 + Math.random() * 50)
+          };
+          const test = Object.assign({}, state, {
+            x2: 0, y2: 0, x4: L1, y4: 0, L1, theta1: 0, L2, L3, L4, circuit: 1,
+            theta2Deg: c.theta2Deg, omega2: c.omega2, alpha2: c.alpha2,
+            m2: c.m2, m3: c.m3, m4: c.m4, T3: 0, T4: c.T4, cg2: 0.5, cg3: 0.5, cg4: 0.5,
+            I2: c.m2 * L2 * L2 / 12, I3: c.m3 * L3 * L3 / 12, I4: c.m4 * L4 * L4 / 12
+          });
+          const s = solveMechanism(test);
+          if (s.valid && s.pos.mu * RAD2DEG >= 12) cand = c;
+        }
+        if (!cand) cand = { L1: 0.40, L2: 0.15, L3: 0.35, L4: 0.25, theta2Deg: 60, omega2: 10, alpha2: 0, m2: 1.2, m3: 2.5, m4: 1.8, T4: -15 };
 
         state.x2 = 0;
         state.y2 = 0;
-        state.x4 = L1;
+        state.x4 = cand.L1;
         state.y4 = 0;
-        state.L1 = L1;
+        state.L1 = cand.L1;
         state.theta1 = 0;
-        state.L2 = L2;
-        state.L3 = L3;
-        state.L4 = L4;
+        state.L2 = cand.L2;
+        state.L3 = cand.L3;
+        state.L4 = cand.L4;
         state.circuit = 1;
-        state.theta2Deg = Math.floor(25 + Math.random() * 300);
-        state.omega2 = Math.floor(5 + Math.random() * 12);
-        state.alpha2 = Math.floor(-15 + Math.random() * 30);
-        state.m2 = +(0.8 + Math.random() * 1.2).toFixed(1);
-        state.m3 = +(1.5 + Math.random() * 2.0).toFixed(1);
-        state.m4 = +(1.2 + Math.random() * 1.5).toFixed(1);
+        state.theta2Deg = cand.theta2Deg;
+        state.omega2 = cand.omega2;
+        state.alpha2 = cand.alpha2;
+        state.m2 = cand.m2;
+        state.m3 = cand.m3;
+        state.m4 = cand.m4;
+        state.cg2 = state.cg3 = state.cg4 = 0.5;
         state.T3 = 0;
-        state.T4 = Math.floor(-25 + Math.random() * 50);
+        state.T4 = cand.T4;
         state.tracePoints = [];
 
         syncInputsFromState();
+        setAutoInertia(true);
+        document.getElementById('inertiaNote').classList.add('hidden');
         centerView();
         recomputeAndRender(false);
         document.getElementById('btnClearQuiz').click();
@@ -2112,17 +2464,20 @@
 
       document.getElementById('quizForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!latestSolution || !latestSolution.valid) return;
+        if (state.playing) stopPlaying(); // evalúa con el estado exacto (α₂ real) y θ₂ fijo
+        const sol = solveMechanism(state);
+        if (!sol || !sol.valid) return;
 
+        const wrap180 = (d) => ((d % 360) + 540) % 360 - 180;
         const expected = {
-          t3: normalizeAngleDeg360(latestSolution.pos.theta3 * RAD2DEG),
-          t4: normalizeAngleDeg360(latestSolution.pos.theta4 * RAD2DEG),
-          w3: latestSolution.vel.w3,
-          w4: latestSolution.vel.w4,
-          a3: latestSolution.acc.alpha3,
-          a4: latestSolution.acc.alpha4,
-          F14: latestSolution.kin.F14.mag,
-          T2: latestSolution.kin.T2_req
+          t3: normalizeAngleDeg360(sol.pos.theta3 * RAD2DEG),
+          t4: normalizeAngleDeg360(sol.pos.theta4 * RAD2DEG),
+          w3: sol.vel.w3,
+          w4: sol.vel.w4,
+          a3: sol.acc.alpha3,
+          a4: sol.acc.alpha4,
+          F14: sol.kin.F14.mag,
+          T2: sol.kin.T2_req
         };
 
         Object.keys(expected).forEach(k => {
@@ -2134,9 +2489,21 @@
             return;
           }
           const userVal = parseFloat(raw);
+          if (Number.isNaN(userVal)) {
+            fb.textContent = 'Valor no válido';
+            fb.className = 'text-[10px] mt-1 text-slate-400';
+            return;
+          }
           const refVal = expected[k];
-          const tol = Math.max(0.02 * Math.abs(refVal), 0.05);
-          const diff = Math.abs(userVal - refVal);
+          let diff, tol;
+          if (k === 't3' || k === 't4') {
+            // Ángulos: comparación módulo 360° (−0.5° ≡ 359.5°)
+            diff = Math.abs(wrap180(userVal - refVal));
+            tol = Math.max(0.02 * Math.abs(wrap180(refVal)), 0.5);
+          } else {
+            diff = Math.abs(userVal - refVal);
+            tol = Math.max(0.02 * Math.abs(refVal), 0.05);
+          }
 
           if (diff <= tol) {
             fb.textContent = `✓ Correcto (${refVal.toFixed(2)})`;
@@ -2154,6 +2521,8 @@
     window.onload = function () {
       bindEvents();
       syncInputsFromState();
+      applyAria();
+      snapToAdmissible();
       resizeCanvas();
       recomputeAndRender(true);
     };
